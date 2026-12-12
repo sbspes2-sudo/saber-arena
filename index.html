@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Saber Arena">
+<meta name="description" content="Phone-based lightsaber battle. Camera on, glowing blade in hand, hit your friends' phones in real life.">
+<meta property="og:title" content="Saber Arena - phone lightsaber battle">
+<meta property="og:description" content="Camera on, glowing blade in hand. Swing your phone, hit your friend's phone.">
+<meta property="og:image" content="./og.png">
+<meta property="og:type" content="website">
+<title>Saber Arena</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<video id="cam" playsinline autoplay muted></video>
+<div id="camfallback"></div>
+<canvas id="fx"></canvas>
+<div id="flash"></div>
+
+<main id="app">
+
+  <!-- START -->
+  <section id="scr-start" class="screen show">
+    <div class="pad">
+      <div class="brand"><h1>SABER<span>ARENA</span></h1></div>
+      <p class="tag">Phone hi talwar. Camera on, blade haath me, dost ke phone pe hit.</p>
+      <label class="field"><span>Tera naam</span>
+        <input id="in-name" maxlength="14" placeholder="Naam" autocomplete="off" autocapitalize="words">
+      </label>
+      <button id="btn-solo" class="big primary" type="button">Practice solo</button>
+      <button id="btn-create" class="big" type="button">Create room</button>
+      <div class="joinrow">
+        <input id="in-code" maxlength="4" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <button id="btn-join" class="big" type="button">Join</button>
+      </div>
+      <p class="fine" id="permnote">Camera aur motion ki permission maangega, Allow kar dena. Phone ko haath me pakad ke rakho, aur jor se swing karo.</p>
+      <p class="err" id="err"></p>
+    </div>
+  </section>
+
+  <!-- LOBBY -->
+  <section id="scr-lobby" class="screen">
+    <div class="pad">
+      <div class="lobbyhead">
+        <div>
+          <p class="lbl">Room code</p>
+          <div class="code" id="lobbycode">----</div>
+        </div>
+        <div class="lobbyright">
+          <p class="lbl">Tum</p>
+          <div class="me" id="lobbyme">-</div>
+        </div>
+      </div>
+      <p class="fine">Code dost ko bhej - wo apne phone pe "Join" me daalega. Sab log ek hi jagah, 3-4 metre ke andar.</p>
+      <canvas id="radar-lobby" class="radar" width="150" height="150"></canvas>
+      <p class="fine center" id="lobbyhint">Map pe apna dot drag karke apni jagah set karo.</p>
+      <ul class="players" id="lobbyplayers"></ul>
+      <button id="btn-start" class="big primary" type="button">Start round</button>
+      <button id="btn-lobby-leave" class="link" type="button">Leave</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="scr-game" class="screen game">
+    <div class="hudtop">
+      <div class="hp"><div class="hpbar"><i id="hpfill"></i></div><b id="hptext">100</b></div>
+      <div class="timer" id="timer">3:00</div>
+      <div class="tags"><b id="tagtext">0</b><span>/10</span></div>
+    </div>
+    <div class="roomchip" id="roomchip"><span class="dot" id="netdot"></span><b id="roomlabel">----</b></div>
+    <canvas id="radar" class="radar" width="118" height="118"></canvas>
+    <div class="feed" id="feed"></div>
+    <div class="hint" id="hint">Phone ghuma ke samne wale ko aim karo, phir jor se swing</div>
+    <div class="gamebtns">
+      <button id="btn-aim" class="rbtn" type="button" title="Recenter aim">&#8982;</button>
+      <button id="btn-leave" class="rbtn" type="button" title="Leave">&#10005;</button>
+    </div>
+    <div class="dead" id="dead"><div><h2>DOWN</h2><p>Wapas aa raha ha <b id="respawn">4</b>s me</p></div></div>
+    <div class="toast" id="toast"></div>
+    <div class="hitmark" id="hitmark">HIT</div>
+  </section>
+
+  <!-- OVER -->
+  <section id="scr-over" class="screen">
+    <div class="pad">
+      <h2 id="overtitle">Round over</h2>
+      <p class="sub" id="oversub"></p>
+      <ol class="board" id="board"></ol>
+      <button id="btn-again" class="big primary" type="button">Play again</button>
+      <button id="btn-home" class="link" type="button">Back to start</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="./mqtt.min.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
